@@ -139,6 +139,28 @@ export default function Home() {
 
 
   </div>
+
+  <article className="mt-6 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+    <span className="mb-4 inline-block rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-800">
+      Featured Project · Live
+    </span>
+    <h3 className="mb-3 text-2xl font-bold text-slate-900">Ghost Warehouse</h3>
+    <p className="mb-4 max-w-3xl leading-relaxed text-slate-600">
+      An end-to-end data engineering and operational intelligence platform for a fictional automotive performance-parts warehouse. A Python simulation generates persistent operational data in cloud PostgreSQL, with scheduled execution through GitHub Actions and a live Next.js reporting application.
+    </p>
+    <p className="mb-6 max-w-3xl leading-relaxed text-slate-600">
+      Explore inventory, fulfillment, procurement, supplier and workforce analytics, 2,500 catalog products, 8,000 modeled storage locations, and 11 database integrity checks. All operational records are synthetic; independent analytical case studies will be added as the dataset develops.
+    </p>
+    <div className="flex flex-wrap gap-2">
+      {["Python", "SQL / PostgreSQL", "Data Engineering", "GitHub Actions", "Neon", "Next.js / TypeScript", "Vercel", "Business Intelligence", "Data Quality"].map((skill) => (
+        <span key={skill} className="rounded-md bg-slate-100 px-3 py-1 text-sm text-slate-700">{skill}</span>
+      ))}
+    </div>
+    <div className="mt-8 flex flex-wrap gap-4">
+      <a href="https://ghost-warehouse.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-blue-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-900">View Live Project</a>
+      <a href="https://github.com/vmtl/ghost-warehouse" target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg border border-blue-800 px-6 py-3 font-semibold text-blue-800 transition-colors hover:bg-blue-50">View Source Code</a>
+    </div>
+  </article>
 </section>
 
 <section
