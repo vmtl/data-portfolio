@@ -75,14 +75,23 @@ def fleet_views(browser):
     page = browser.new_page(viewport={"width":WIDTH, "height":HEIGHT}, device_scale_factor=1)
     try:
         page.goto(FLEET, wait_until="domcontentloaded", timeout=60000)
-        # Streamlit Community Cloud may put an inactive public app to sleep.
-        wake = page.get_by_role("button", name=re.compile(r"get this app back up|wake up", re.I))
+        # Community Cloud sleeping apps show a wake-up page before Streamlit mounts.
+        # Poll for the wake button or the real app, then allow cold start time.
+        for _ in range(36):
+            wake = page.get_by_role("button", name=re.compile(r"get this app back up|wake up|yes, get this app back up", re.I))
+            if wake.count() and wake.first.is_visible():
+                wake.first.click(timeout=10000)
+                print("FleetIQ wake-up requested", flush=True)
+                break
+            if page.locator('[data-testid="stAppViewContainer"]').count():
+                break
+            page.wait_for_timeout(5000)
         try:
-            wake.first.wait_for(state="visible", timeout=4000)
-            wake.first.click(timeout=5000)
-        except BrowserTimeout:
-            pass
-        fleet_ready(page)
+            fleet_ready(page)
+        except Exception:
+            page.screenshot(path=str(OUT / "fleetiq-startup-diagnostic.png"), full_page=True, timeout=15000)
+            (OUT / "fleetiq-startup-url.txt").write_text(page.url + "\\n" + page.locator("body").inner_text(timeout=10000)[:3000])
+            raise
         capture(page,"fleetiq","overview","FleetIQ application overview","Public FleetIQ analytical interface and vehicle research controls.",FLEET)
         def hotspots():
             sidebar = page.locator('[data-testid="stSidebar"]')
