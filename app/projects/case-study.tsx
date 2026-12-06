@@ -37,6 +37,35 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
           </dl>
           <p className="mt-5 text-sm leading-relaxed text-[#655459]">{study.evidenceNote}</p>
         </section>
+        <section aria-labelledby="engineering-highlights" className="mt-10">
+          <h2 id="engineering-highlights" className="font-serif text-3xl tracking-tight">Engineering evidence for reviewers</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#655459]">Concrete implementation and validation evidence, with release boundaries and original sources linked below.</p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {study.name === "Ghost Warehouse" ? (
+              <>
+                <article className="border-l-4 border-[#a1263d] bg-[#f4e8db] p-5">
+                  <h3 className="font-semibold">SQL query optimization</h3>
+                  <p className="mt-2 text-sm leading-relaxed">An indexed PostgreSQL batch query reduced the archived server-side median from 376.907 ms to 3.589 ms, with 17,135 equivalent result rows and zero differences under bidirectional EXCEPT ALL. This is not an end-to-end performance claim.</p>
+                </article>
+                <article className="border-l-4 border-[#a1263d] bg-[#f4e8db] p-5">
+                  <h3 className="font-semibold">Data quality and reproducibility</h3>
+                  <p className="mt-2 text-sm leading-relaxed">A signed inventory movement ledger supports reconciliation. The documented evidence catalog includes 26 quality rules, 10 lineage mappings and 12/12 matched normalized entity fingerprints in a deterministic replay.</p>
+                </article>
+              </>
+            ) : (
+              <>
+                <article className="border-l-4 border-[#a1263d] bg-[#f4e8db] p-5">
+                  <h3 className="font-semibold">Source ingestion and modeling</h3>
+                  <p className="mt-2 text-sm leading-relaxed">At the December 5 development checkpoint, Python scanned 2,272,548 source rows and retained 3,818 distinct complaint IDs across 47 commercial vehicle platforms. The v2 DuckDB model is development evidence, not a verified public rollout.</p>
+                </article>
+                <article className="border-l-4 border-[#a1263d] bg-[#f4e8db] p-5">
+                  <h3 className="font-semibold">Validation and analytical integrity</h3>
+                  <p className="mt-2 text-sm leading-relaxed">Candidate and fresh-ingestion jobs each passed 112 tests. Validation covers keys, counts, source metadata and SQL-to-pandas summary parity; voluntary complaints are not verified failures or failure rates.</p>
+                </article>
+              </>
+            )}
+          </div>
+        </section>
         <nav aria-label="Case study evidence shortcuts" className="mt-8 flex flex-wrap gap-3 text-sm">
           <a href="#architecture" className="rounded-sm border border-[#c8a36a] px-4 py-2 font-semibold text-[#8c243a] hover:bg-[#f4e8db]">Pipeline architecture</a>
           <a href="#technical-evidence" className="rounded-sm border border-[#c8a36a] px-4 py-2 font-semibold text-[#8c243a] hover:bg-[#f4e8db]">Technical evidence</a>
