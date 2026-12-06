@@ -18,7 +18,7 @@ concurrency:
 jobs:
   capture:
     if: github.repository == 'vmtl/data-portfolio' && github.ref == 'refs/heads/feature/portfolio-screenshots'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -42,7 +42,7 @@ jobs:
   stage-candidates:
     needs: capture
     if: github.repository == 'vmtl/data-portfolio' && github.ref == 'refs/heads/feature/portfolio-screenshots'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
