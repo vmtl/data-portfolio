@@ -1,362 +1,194 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Eric Williams | Data Analytics & Engineering",
+  description: "From raw data to operational intelligence. Explore Eric Williams’s data engineering, analytics and business intelligence projects.",
+};
+
+const projects = [
+  {
+    id: "fleetiq", number: "01", category: "Automotive intelligence",
+    name: "FleetIQ", subtitle: "Commercial vehicle risk intelligence",
+    description: "Turning publicly reported vehicle problems into actionable fleet ownership insights through automated ingestion, data validation and interactive analysis.",
+    facts: [["2.2M+", "Source records scanned"], ["47", "Vehicle platforms"], ["Weekly", "ETL refresh schedule"]],
+    note: "Metrics from the validated November 2026 development checkpoint. Complaint reports are not verified failures or reliability rates.",
+    skills: ["Python", "pandas", "ETL", "GitHub Actions", "Streamlit"],
+    steps: [["NHTSA", "Public complaint archive"], ["Python ETL", "Normalize & classify"], ["Validated data", "Quality checks"], ["Streamlit", "Interactive analysis"]],
+    methods: "A scheduled pipeline acquires the NHTSA archive, filters and standardizes commercial vehicle records, preserves complaint identifiers, validates outputs and enriches complaint narratives. The application exposes component patterns, approximate reporting age and original evidence without conflating complaint counts with failure rates.",
+    live: "https://fleetintel.streamlit.app/",
+    repo: "https://github.com/vmtl/fleetiq",
+  },
+  {
+    id: "ghost-warehouse", number: "02", category: "Warehouse operations",
+    name: "Ghost Warehouse", subtitle: "Inventory & operational intelligence",
+    description: "Uncovering inventory discrepancies, fulfillment inefficiencies and operational risks through relational data engineering and business intelligence.",
+    facts: [["2,500", "Catalog products"], ["8,000", "Modeled storage locations"], ["11", "Integrity checks"]],
+    note: "Published project baseline. All warehouse operational records are synthetic; the business is fictional.",
+    skills: ["Python", "SQL / PostgreSQL", "Neon", "GitHub Actions", "Next.js / TypeScript", "Vercel", "Business Intelligence", "Data Quality"],
+    steps: [["Python", "Operations simulation"], ["PostgreSQL", "Persistent cloud data"], ["SQL", "Integrity & analytics"], ["Next.js", "Live reporting"]],
+    methods: "A Python simulation generates persistent data for a fictional automotive performance-parts warehouse in cloud PostgreSQL. Scheduled execution through GitHub Actions supports ongoing analysis across inventory, fulfillment, procurement, suppliers and workforce performance.",
+    live: "https://ghost-warehouse.vercel.app",
+    repo: "https://github.com/vmtl/ghost-warehouse",
+  },
+];
+
+const expertise = [
+  { title: "Data analysis", skills: ["SQL", "Python", "pandas", "NumPy", "Excel"] },
+  { title: "Data engineering", skills: ["ETL pipelines", "PostgreSQL", "Data validation", "GitHub Actions", "VBA", "PowerShell"] },
+  { title: "Business intelligence", skills: ["Amazon Quick", "Data visualization", "KPI reporting", "Operational analytics", "Streamlit"] },
+];
+
+const primary = "inline-flex items-center justify-center rounded-sm bg-[#a1263d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#801d32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1263d]";
+const secondary = "inline-flex items-center justify-center rounded-sm border border-[#a1263d] px-5 py-3 text-sm font-semibold text-[#801d32] transition hover:bg-[#f3e2df] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1263d]";
+const eyebrow = "text-xs font-semibold uppercase tracking-[0.22em] text-[#8c243a]";
+
+function Architecture({ project }: { project: (typeof projects)[number] }) {
+  return (
+    <figure className="relative overflow-hidden rounded-sm border border-[#c8a36a] bg-[#702033] p-5 text-[#fff7eb] shadow-xl sm:p-8">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20" style={{ backgroundImage: "linear-gradient(90deg, #d8b87933 1px, transparent 1px), linear-gradient(#d8b87933 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+      <div className="relative">
+        <div className="flex items-center justify-between border-b border-[#d4b578]/40 pb-5">
+          <span className="font-serif text-2xl tracking-tight">{project.name}</span>
+          <span className="text-[10px] uppercase tracking-[0.15em] text-[#f2d397]">System map</span>
+        </div>
+        <div className="my-7 space-y-3">
+          {project.steps.map(([title, detail], index) => (
+            <div key={title}>
+              <div className="flex items-center gap-4 rounded-sm border border-[#d4b578]/40 bg-[#4b1726]/65 p-3">
+                <span className="font-mono text-xs text-[#f2d397]">0{index + 1}</span>
+                <div>
+                  <p className="text-sm font-semibold">{title}</p>
+                  <p className="text-xs text-[#f4dfd6]">{detail}</p>
+                </div>
+              </div>
+              {index < project.steps.length - 1 && <div aria-hidden="true" className="mx-auto h-3 w-px bg-[#d4b578]" />}
+            </div>
+          ))}
+        </div>
+        <figcaption className="text-xs leading-relaxed text-[#f4dfd6]">Architecture overview · Open the live application to explore the actual interface.</figcaption>
+      </div>
+    </figure>
+  );
+}
 
 export default function Home() {
   return (
+    <main id="top" className="min-h-screen bg-[#fbf5eb] text-[#30282a] [font-family:var(--font-geist-sans),Arial,sans-serif] [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4">
+      <a href="#projects" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-[#801d32]">Skip to projects</a>
+      <header className="relative isolate overflow-hidden bg-[#a1263d] text-[#fff7eb]" style={{ backgroundImage: "radial-gradient(ellipse at 85% 20%, #c94b60 0%, transparent 48%), linear-gradient(125deg, #801d32, #a1263d 65%, #a93247)" }}>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-20" style={{ backgroundImage: "linear-gradient(90deg, #f0d9a933 1px, transparent 1px), linear-gradient(#f0d9a933 1px, transparent 1px)", backgroundSize: "64px 64px" }} />
+        <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 border-b border-[#d4b578]/45 px-6 py-6 sm:px-10">
+          <a href="#top" className="font-serif text-2xl font-semibold tracking-tight text-[#f4db9e]">Eric Williams<span className="text-white">.</span></a>
+          <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-[#fff7eb] sm:gap-x-7">
+            <a href="#projects" className="hover:text-[#f4db9e]">Projects</a>
+            <a href="#experience" className="hover:text-[#f4db9e]">Experience</a>
+            <a href="#about" className="hover:text-[#f4db9e]">About</a>
+            <a href="#contact" className="hover:text-[#f4db9e]">Contact</a>
+          </div>
+        </nav>
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[1.45fr_0.55fr]">
+          <div>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#f4db9e]">Data analytics · Data engineering · Business intelligence</p>
+            <h1 className="max-w-4xl font-serif text-5xl leading-[0.98] tracking-[-0.04em] sm:text-7xl lg:text-8xl">From raw data to <span className="text-[#f4db9e]">operational intelligence.</span></h1>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#fff7eb] sm:text-xl">I design automated data pipelines, engineer reliable datasets, and build analytical applications that transform complex business problems into actionable insights.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href="#projects" className="rounded-sm bg-[#e7c88a] px-6 py-3.5 text-sm font-bold text-[#461521] transition hover:bg-[#f4db9e]">Explore my projects <span aria-hidden="true">↘</span></a>
+              <a href="#experience" className="rounded-sm border border-[#f4db9e] px-6 py-3.5 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#6a192b]">Professional experience</a>
+            </div>
+          </div>
+          <div className="relative hidden lg:block">
+            <svg viewBox="0 0 280 300" className="w-full text-[#e7c88a]" aria-hidden="true">
+              <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".4"/></pattern></defs>
+              <rect x="1" y="1" width="278" height="298" rx="2" fill="url(#dots)" stroke="currentColor" strokeOpacity=".6"/>
+              {[40,90,140,190,240].map((x) => <line key={x} x1={x} x2={x} y1="35" y2="264" stroke="currentColor" strokeOpacity=".2"/>)}
+              {[50,100,150,200,250].map((y) => <line key={y} x1="24" x2="256" y1={y} y2={y} stroke="currentColor" strokeOpacity=".2"/>)}
+              <path d="M24 241 C55 229 58 184 91 189 S126 210 143 157 S189 126 202 111 S229 61 256 52" fill="none" stroke="currentColor" strokeWidth="2.5"/>
+              {[[24,241],[91,189],[143,157],[202,111],[256,52]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="5" fill="currentColor"/>)}
+              <path d="M24 264 H256 M24 35 V264" stroke="currentColor" strokeOpacity=".65"/>
+            </svg>
+            <p className="mt-3 text-right text-[10px] uppercase tracking-[0.25em] text-[#f4db9e]">Data → Decisions · decorative illustration</p>
+          </div>
+        </div>
+        <div className="border-t border-[#d4b578]/45 bg-[#721b2e]/35">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-6 py-6 sm:grid-cols-3 sm:px-10">
+            {[["Acquire", "Ingestion & ETL"], ["Engineer", "Modeling & quality"], ["Deliver", "Analytics & decisions"]].map(([title, detail]) => <div key={title} className="flex items-baseline gap-3"><span className="font-serif text-2xl text-[#f4db9e]">{title}.</span><span className="text-sm text-[#fff7eb]">{detail}</span></div>)}
+          </div>
+        </div>
+      </header>
 
-<main className="min-h-screen bg-white px-8 py-12 text-slate-900">
-
-<nav className="mx-auto mb-24 flex max-w-5xl items-center justify-between border-b border-slate-200 pb-6">
-  <span className="text-xl font-bold text-blue-900">
-    Eric Williams
-  </span>
-
-  <div className="flex gap-6 text-sm font-medium text-slate-600">
-    <a href="#about" className="hover:text-blue-700">
-      About
-    </a>
-    <a href="#projects" className="hover:text-blue-700">
-      Projects
-    </a>
-    <a href="#experience" className="hover:text-blue-700">
-      Experience
-    </a>
-    <a href="#contact" className="hover:text-blue-700">
-      Contact
-    </a>
-  </div>
-</nav>
-
-      <div className="mx-auto max-w-5xl">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-blue-700">
-          Data Analytics & Business Intelligence
-        </p>
-
-        <h1 className="mb-6 max-w-4xl text-5xl font-bold leading-tight text-slate-900">
-          Transforming Complex Data Into
-          <span className="text-blue-800"> Business Insights.</span>
-        </h1>
-
-        <p className="mb-8 max-w-2xl text-xl leading-relaxed text-slate-700">
-          Data analytics professional specializing in SQL, Python,
-          business intelligence, reporting automation, and
-          operational performance improvement.
-        </p>
-
-        <h2 className="mb-4 text-2xl font-semibold">
-          Turning Data Into Decisions
-        </h2>
-
-        <p className="max-w-2xl leading-relaxed text-slate-600">
-          Explore my portfolio of analytics projects, automated
-          reporting solutions, and data-driven operational improvements.
-        </p>
-
-<div className="mt-8 flex flex-wrap gap-4">
-  <a
-    href="#projects"
-    className="rounded-lg bg-blue-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-900"
-  >
-    View My Projects
-  </a>
-
-  <a
-    href="#experience"
-    className="rounded-lg border border-blue-800 px-6 py-3 font-semibold text-blue-800 transition-colors hover:bg-blue-50"
-  >
-    Professional Experience
-  </a>
-</div>
-      </div>
-
-<section
-  id="projects"
-  className="mx-auto max-w-5xl py-24"
->
-  <div className="mb-10">
-    <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-700">
-      Portfolio
-    </p>
-
-    <h2 className="mb-4 text-3xl font-bold text-slate-900">
-      Featured Projects
-    </h2>
-
-    <p className="max-w-2xl text-slate-600">
-      A selection of projects demonstrating my experience
-      with data analysis, business intelligence, and
-      operational performance improvement.
-    </p>
-  </div>
-
-  <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-    <span className="mb-4 inline-block rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-800">
-      Featured Project
-    </span>
-
-    <h3 className="mb-3 text-2xl font-bold text-slate-900">
-      Fleet IQ
-    </h3>
-
-    <p className="mb-6 max-w-3xl leading-relaxed text-slate-600">
-      A fleet analytics project focused on using data
-      to evaluate operational performance, identify
-      opportunities for improvement, and support
-      data-driven decision-making.
-    </p>
-
-    <div className="flex flex-wrap gap-2">
-      {["Data Analytics", "Operational Performance", "Business Intelligence"].map(
-        (skill) => (
-          <span
-            key={skill}
-            className="rounded-md bg-slate-100 px-3 py-1 text-sm text-slate-700"
-          >
-            {skill}
-          </span>
-        )
-      )}
-    </div>
-
-
-<div className="mt-8 flex flex-wrap gap-4">
-  <a
-    href="https://fleetintel.streamlit.app/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-block rounded-lg bg-blue-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-900"
-  >
-    View Live Project
-  </a>
-
-  <a
-    href="https://github.com/vmtl/fleetiq"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-block rounded-lg border border-blue-800 px-6 py-3 font-semibold text-blue-800 transition-colors hover:bg-blue-50"
-  >
-    View Source Code
-  </a>
-</div>
-
-
-  </div>
-
-  <article className="mt-6 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-    <span className="mb-4 inline-block rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-800">
-      Featured Project · Live
-    </span>
-    <h3 className="mb-3 text-2xl font-bold text-slate-900">Ghost Warehouse</h3>
-    <p className="mb-4 max-w-3xl leading-relaxed text-slate-600">
-      An end-to-end data engineering and operational intelligence platform for a fictional automotive performance-parts warehouse. A Python simulation generates persistent operational data in cloud PostgreSQL, with scheduled execution through GitHub Actions and a live Next.js reporting application.
-    </p>
-    <p className="mb-6 max-w-3xl leading-relaxed text-slate-600">
-      Explore inventory, fulfillment, procurement, supplier and workforce analytics, 2,500 catalog products, 8,000 modeled storage locations, and 11 database integrity checks. All operational records are synthetic; independent analytical case studies will be added as the dataset develops.
-    </p>
-    <div className="flex flex-wrap gap-2">
-      {["Python", "SQL / PostgreSQL", "Data Engineering", "GitHub Actions", "Neon", "Next.js / TypeScript", "Vercel", "Business Intelligence", "Data Quality"].map((skill) => (
-        <span key={skill} className="rounded-md bg-slate-100 px-3 py-1 text-sm text-slate-700">{skill}</span>
-      ))}
-    </div>
-    <div className="mt-8 flex flex-wrap gap-4">
-      <a href="https://ghost-warehouse.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-blue-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-900">View Live Project</a>
-      <a href="https://github.com/vmtl/ghost-warehouse" target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg border border-blue-800 px-6 py-3 font-semibold text-blue-800 transition-colors hover:bg-blue-50">View Source Code</a>
-    </div>
-  </article>
-</section>
-
-<section
-  id="experience"
-  className="mx-auto max-w-5xl border-t border-slate-200 py-24"
->
-  <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-700">
-    Career Background
-  </p>
-
-  <h2 className="mb-6 text-3xl font-bold text-slate-900">
-    Professional Experience
-  </h2>
-
-  <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-    <p className="mb-2 text-sm font-semibold text-blue-700">
-      Amazon
-    </p>
-
-    <h3 className="mb-4 text-2xl font-bold text-slate-900">
-      Data & Reporting Analyst
-    </h3>
-
-    <p className="mb-6 leading-relaxed text-slate-600">
-      Developed automated reporting solutions, data pipelines,
-      and operational analytics to support fulfillment center
-      performance, inventory accuracy, and business decisions.
-    </p>
-
-    <div className="flex flex-wrap gap-2">
-      {["SQL", "Python", "ETL", "Excel", "Reporting Automation", "Business Intelligence"].map(
-        (skill) => (
-          <span
-            key={skill}
-            className="rounded-md bg-blue-50 px-3 py-1 text-sm font-medium text-blue-800"
-          >
-            {skill}
-          </span>
-        )
-      )}
-    </div>
-  </div>
-</section>
-
-<section
-  id="skills"
-  className="mx-auto max-w-5xl border-t border-slate-200 py-24"
->
-  <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-700">
-    Technical Expertise
-  </p>
-
-  <h2 className="mb-10 text-3xl font-bold text-slate-900">
-    Technical Skills
-  </h2>
-
-  <div className="grid gap-6 md:grid-cols-3">
-    {[
-      {
-        title: "Data Analysis",
-        skills: ["SQL", "Python", "Pandas", "NumPy", "Excel"],
-      },
-      {
-        title: "Business Intelligence",
-        skills: [
-          "Amazon Quick",
-          "Data Visualization",
-          "KPI Reporting",
-          "Operational Analytics",
-        ],
-      },
-      {
-        title: "Data Engineering & Automation",
-        skills: [
-          "ETL Pipelines",
-          "VBA",
-          "PowerShell",
-          "Reporting Automation",
-        ],
-      },
-    ].map((category) => (
-      <div
-        key={category.title}
-        className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-      >
-        <h3 className="mb-5 text-lg font-bold text-blue-900">
-          {category.title}
-        </h3>
-
-        <ul className="space-y-3">
-          {category.skills.map((skill) => (
-            <li
-              key={skill}
-              className="flex items-center gap-2 text-sm text-slate-700"
-            >
-              <span className="h-2 w-2 rounded-full bg-blue-700" />
-              {skill}
-            </li>
+      <section id="projects" className="mx-auto max-w-7xl scroll-mt-8 px-6 py-20 sm:px-10 sm:py-28">
+        <p className={eyebrow}>Selected work / 01</p>
+        <h2 className="mt-3 font-serif text-4xl leading-tight tracking-tight sm:text-6xl">Data products, built end to end.</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#655459]">Two flagship projects, two distinct business problems, and a shared commitment to reliable data and useful decisions.</p>
+        <div className="mt-14 space-y-20">
+          {projects.map((project, index) => (
+            <article id={project.id} key={project.id} className="grid items-center gap-8 border-t border-[#d9c8b1] pt-10 lg:grid-cols-2 lg:gap-16">
+              <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+                <p className={eyebrow}>{project.number} / {project.category}</p>
+                <h3 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">{project.name}</h3>
+                <p className="mt-2 text-lg font-semibold text-[#8c243a]">{project.subtitle}</p>
+                <p className="mt-5 text-base leading-relaxed text-[#655459]">{project.description}</p>
+                <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-[#d9c8b1] py-5">
+                  {project.facts.map(([value, label]) => <div key={label}><dt className="text-xs leading-snug text-[#655459]">{label}</dt><dd className="order-first mt-1 font-serif text-2xl text-[#8c243a] sm:text-3xl">{value}</dd></div>)}
+                </dl>
+                <p className="mt-3 text-xs leading-relaxed text-[#655459]">{project.note}</p>
+                <ul aria-label="Technology stack" className="mt-5 flex flex-wrap gap-2">
+                  {project.skills.map((skill) => <li key={skill} className="rounded-sm border border-[#e1cfc3] bg-[#f5e7df] px-2.5 py-1 text-xs font-medium text-[#653247]">{skill}</li>)}
+                </ul>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a className={primary} href={project.live} target="_blank" rel="noopener noreferrer">Launch application ↗</a>
+                  <a className={secondary} href={project.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a>
+                </div>
+                <details className="group mt-5 border-t border-[#d9c8b1] pt-4">
+                  <summary className="cursor-pointer text-sm font-semibold text-[#8c243a]">Explore technical case study</summary>
+                  <p className="mt-3 text-sm leading-relaxed text-[#655459]">{project.methods}</p>
+                </details>
+              </div>
+              <Architecture project={project} />
+            </article>
           ))}
-        </ul>
-      </div>
-    ))}
-  </div>
-</section>
+        </div>
+      </section>
 
-<section
-  id="about"
-  className="mx-auto max-w-5xl border-t border-slate-200 py-24"
->
-  <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-700">
-    My Background
-  </p>
+      <section id="experience" className="scroll-mt-8 border-y border-[#c8a36a] bg-[#efe2d0]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div><p className={eyebrow}>Career / 02</p><h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Built on real operational experience.</h2></div>
+          <div className="border-l-2 border-[#a1263d] pl-6">
+            <p className={eyebrow}>Amazon</p>
+            <h3 className="mt-2 font-serif text-3xl">Data &amp; Reporting Analyst</h3>
+            <p className="mt-4 leading-relaxed text-[#655459]">Developed automated reporting solutions, data pipelines and operational analytics to support fulfillment center performance, inventory accuracy and business decisions.</p>
+            <p className="mt-4 text-sm font-medium text-[#8c243a]">SQL · Python · ETL · Excel · Reporting automation · Business intelligence</p>
+          </div>
+        </div>
+      </section>
 
-  <h2 className="mb-6 text-3xl font-bold text-slate-900">
-    About Me
-  </h2>
+      <section id="skills" className="mx-auto max-w-7xl scroll-mt-8 px-6 py-20 sm:px-10">
+        <p className={eyebrow}>Capabilities / 03</p>
+        <h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Technical expertise</h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
+          {expertise.map((group, i) => <div key={group.title} className="border-t-2 border-[#a1263d] pt-5"><p className="font-mono text-xs text-[#8c243a]">0{i + 1}</p><h3 className="mt-3 font-serif text-2xl">{group.title}</h3><ul className="mt-4 space-y-2 text-sm text-[#655459]">{group.skills.map((skill) => <li key={skill} className="flex items-center gap-2"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#a1263d]"/>{skill}</li>)}</ul></div>)}
+        </div>
+      </section>
 
-  <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-slate-600">
-    <p>
-      I am a data analytics professional with experience
-      developing reporting solutions, automating business
-      processes, and analyzing operational performance
-      in large-scale fulfillment environments.
-    </p>
-
-    <p>
-      During my time at Amazon, I worked with SQL, Python,
-      and business intelligence tools to improve reporting
-      efficiency, support inventory accuracy, and provide
-      actionable insights to operational teams.
-    </p>
-
-    <p>
-      I am currently pursuing a Bachelor of Science in
-      Data Science at the University of Phoenix and
-      continuing to expand my expertise in analytics,
-      data engineering, and business intelligence.
-    </p>
-
-    <p>
-      My goal is to combine technical expertise with
-      operational experience to help organizations
-      solve complex problems and make better decisions
-      through data.
-    </p>
-  </div>
-</section>
-
-<section
-  id="contact"
-  className="mx-auto max-w-5xl border-t border-slate-200 py-24"
->
-  <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-700">
-    Get In Touch
-  </p>
-
-  <h2 className="mb-6 text-3xl font-bold text-slate-900">
-    Let's Connect
-  </h2>
-
-  <p className="mb-8 max-w-2xl text-lg leading-relaxed text-slate-600">
-    I'm interested in opportunities involving data analytics,
-    business intelligence, data engineering, and operational
-    improvement. Feel free to connect with me to discuss
-    professional opportunities or my portfolio projects.
-  </p>
-
-  <div className="flex flex-wrap gap-4">
-    <a
-      href="https://www.linkedin.com/in/plat-williams"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="rounded-lg bg-blue-800 px-6 py-3 font-semibold text-white hover:bg-blue-900"
-    >
-      LinkedIn
-    </a>
-
-    <a
-      href="https://github.com/vmtl"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="rounded-lg border border-slate-300 px-6 py-3 font-semibold text-slate-800 hover:bg-slate-50"
-    >
-      GitHub
-    </a>
-    
-<a
-  href="mailto:platmaw@gmail.com"
-  className="rounded-lg border border-blue-800 px-6 py-3 font-semibold text-blue-800 transition-colors hover:bg-blue-50"
->
-  Email Me
-</a>
-
-  </div>
-</section>
-
+      <section id="about" className="mx-auto max-w-7xl scroll-mt-8 border-t border-[#d9c8b1] px-6 py-20 sm:px-10">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div><p className={eyebrow}>Background / 04</p><h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">About me</h2></div>
+          <div className="space-y-5 text-lg leading-relaxed text-[#655459]"><p>I&apos;m a data analytics professional with experience automating business processes, developing reporting solutions and analyzing performance in large-scale fulfillment environments.</p><p>I&apos;m pursuing a Bachelor of Science in Data Science at the University of Phoenix, with an interest in applying data engineering and analytics to real-world operational challenges.</p><p>My goal is to combine technical expertise with operational experience to help organizations solve complex problems and make better decisions through data.</p></div>
+        </div>
+      </section>
+      <footer id="contact" className="scroll-mt-8 bg-[#801d32] text-[#fff7eb]">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f4db9e]">Contact / 05</p>
+          <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-6xl">Let&apos;s turn data into something useful.</h2>
+          <p className="mt-5 max-w-xl leading-relaxed">I&apos;m interested in opportunities across data analytics, business intelligence, data engineering and operational improvement.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="https://www.linkedin.com/in/plat-williams" target="_blank" rel="noopener noreferrer" className="rounded-sm bg-[#e7c88a] px-6 py-3 text-sm font-bold text-[#461521] hover:bg-[#f4db9e]">LinkedIn ↗</a>
+            <a href="https://github.com/vmtl" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-[#f4db9e] px-6 py-3 text-sm font-semibold hover:bg-[#6a192b]">GitHub ↗</a>
+            <a href="mailto:platmaw@gmail.com" className="rounded-sm border border-[#f4db9e] px-6 py-3 text-sm font-semibold hover:bg-[#6a192b]">Email me</a>
+          </div>
+          <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#d4b578]/50 pt-6 text-xs text-[#f4dfd6]"><span>Eric Williams · Data analytics &amp; engineering</span><a href="#top" className="font-semibold text-[#f4db9e]">Back to top ↑</a></div>
+        </div>
+      </footer>
     </main>
   );
 }
