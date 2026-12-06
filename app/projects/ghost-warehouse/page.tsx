@@ -3,7 +3,22 @@ import CaseStudy, { type CaseStudyData } from "../case-study";
 
 export const metadata: Metadata = {
   title: "Ghost Warehouse | Technical Case Study | Eric Williams",
-  description: "An independent data engineering and analytics platform that models a fictional distribution operation, reconciles inventory transactions and tests operational policies with reproducible synthetic evidence.",
+  description: "Explore PostgreSQL modeling, SQL query optimization, inventory reconciliation and controlled synthetic warehouse experiments.",
+  alternates: { canonical: "/projects/ghost-warehouse" },
+  openGraph: {
+    type: "website",
+    siteName: "Eric Williams Portfolio",
+    title: "Ghost Warehouse | Technical Case Study | Eric Williams",
+    description: "Explore PostgreSQL modeling, SQL query optimization, inventory reconciliation and controlled synthetic warehouse experiments.",
+    url: "/projects/ghost-warehouse",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Eric Williams — From raw data to operational intelligence" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ghost Warehouse | Technical Case Study | Eric Williams",
+    description: "Explore PostgreSQL modeling, SQL query optimization, inventory reconciliation and controlled synthetic warehouse experiments.",
+    images: ["/opengraph-image"],
+  },
 };
 
 const study: CaseStudyData = {

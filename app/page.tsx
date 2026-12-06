@@ -3,7 +3,22 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Eric Williams | Data Analytics & Engineering",
-  description: "From raw data to operational intelligence. Explore Eric Williams’s data engineering, analytics and business intelligence projects.",
+  description: "Explore Eric Williams's end-to-end data pipelines, SQL, Python, operational analytics and business intelligence projects.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Eric Williams Portfolio",
+    title: "Eric Williams | Data Analytics & Engineering",
+    description: "Explore Eric Williams's end-to-end data pipelines, SQL, Python, operational analytics and business intelligence projects.",
+    url: "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Eric Williams — From raw data to operational intelligence" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Eric Williams | Data Analytics & Engineering",
+    description: "Explore Eric Williams's end-to-end data pipelines, SQL, Python, operational analytics and business intelligence projects.",
+    images: ["/opengraph-image"],
+  },
 };
 
 const projects = [

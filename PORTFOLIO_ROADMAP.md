@@ -7,12 +7,12 @@
 ## Release 2 — employer-facing case studies
 - Dedicated FleetIQ and Ghost Warehouse routes with equal presentation, business problem, architecture, evidence, methods, limitations, skills and reproduction links.
 - Distinguish public application release from development evidence; clearly identify synthetic data.
-- Review both routes and mobile/desktop navigation before merging.
+- Reviewed preview routes; approved and merged to main on December 6, 2026.
 - Add actual, current application screenshots with useful alt text; do not substitute mockups for evidence.
 
 ## Release 3 — employer accessibility
 - Obtain approved current résumé PDF; add download and visible contact links.
-- Replace starter favicon; improve metadata, social cards and indexability.
+- Implement branded EW favicon, canonical metadata, Open Graph image, social cards, sitemap and robots.txt on discoverability branch; verify deployment before merging.
 - Verify anonymous public access, mobile layout, keyboard navigation and external links.
 
 ## Release 4 — privacy-conscious portfolio analytics

@@ -3,7 +3,22 @@ import CaseStudy, { type CaseStudyData } from "../case-study";
 
 export const metadata: Metadata = {
   title: "FleetIQ | Technical Case Study | Eric Williams",
-  description: "A source-to-dashboard research platform that transforms public vehicle records into transparent comparisons, maintenance context and ownership planning tools.",
+  description: "Explore FleetIQ's Python ingestion pipeline, data validation, DuckDB development and commercial vehicle decision intelligence.",
+  alternates: { canonical: "/projects/fleetiq" },
+  openGraph: {
+    type: "website",
+    siteName: "Eric Williams Portfolio",
+    title: "FleetIQ | Technical Case Study | Eric Williams",
+    description: "Explore FleetIQ's Python ingestion pipeline, data validation, DuckDB development and commercial vehicle decision intelligence.",
+    url: "/projects/fleetiq",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Eric Williams — From raw data to operational intelligence" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FleetIQ | Technical Case Study | Eric Williams",
+    description: "Explore FleetIQ's Python ingestion pipeline, data validation, DuckDB development and commercial vehicle decision intelligence.",
+    images: ["/opengraph-image"],
+  },
 };
 
 const study: CaseStudyData = {
