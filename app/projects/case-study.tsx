@@ -37,6 +37,11 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
           </dl>
           <p className="mt-5 text-sm leading-relaxed text-[#655459]">{study.evidenceNote}</p>
         </section>
+        <nav aria-label="Case study evidence shortcuts" className="mt-8 flex flex-wrap gap-3 text-sm">
+          <a href="#architecture" className="rounded-sm border border-[#c8a36a] px-4 py-2 font-semibold text-[#8c243a] hover:bg-[#f4e8db]">Pipeline architecture</a>
+          <a href="#technical-evidence" className="rounded-sm border border-[#c8a36a] px-4 py-2 font-semibold text-[#8c243a] hover:bg-[#f4e8db]">Technical evidence</a>
+          <a href="#reproducible-evidence" className="rounded-sm border border-[#c8a36a] px-4 py-2 font-semibold text-[#8c243a] hover:bg-[#f4e8db]">Source documentation</a>
+        </nav>
         <section aria-labelledby="architecture" className="mt-12 border-t border-[#d9c8b1] pt-8">
           <h2 id="architecture" className="font-serif text-3xl tracking-tight">System architecture</h2>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -44,12 +49,13 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
           </ol>
           <p className="mt-4 text-xs leading-relaxed text-[#655459]">Conceptual architecture; see release status and engineering sources for implementation boundaries.</p>
         </section>
+        <div id="technical-evidence" />
         {study.sections.map(s=><section key={s.title} className="mt-10 grid gap-4 border-t border-[#d9c8b1] pt-8 md:grid-cols-[0.85fr_1.15fr]"><h2 className="font-serif text-3xl tracking-tight">{s.title}</h2><div className="space-y-4 leading-relaxed text-[#655459]">{s.paragraphs.map(p=><p key={p}>{p}</p>)}</div></section>)}
         <section className="mt-10 border-t border-[#d9c8b1] pt-8">
           <h2 className="font-serif text-3xl tracking-tight">Transferable skills</h2>
           <ul className="mt-5 flex flex-wrap gap-2">{study.skills.map(s=><li key={s} className="border border-[#d9c8b1] bg-[#f5e7df] px-3 py-2 text-sm font-medium text-[#653247]">{s}</li>)}</ul>
         </section>
-        <section className="mt-10 border-t border-[#d9c8b1] pt-8">
+        <section id="reproducible-evidence" className="mt-10 border-t border-[#d9c8b1] pt-8">
           <h2 className="font-serif text-3xl tracking-tight">Reproducible evidence</h2>
           <ul className="mt-5 space-y-3">{study.links.map(l=><li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#8c243a] underline underline-offset-4">{l.label}</a></li>)}</ul>
         </section>
