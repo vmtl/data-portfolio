@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectGallery } from "./project-gallery";
 
 export type CaseStudyData = {
   name: string; subtitle: string; intro: string; status: string;
@@ -37,6 +38,7 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
           </dl>
           <p className="mt-5 text-sm leading-relaxed text-[#655459]">{study.evidenceNote}</p>
         </section>
+        <ProjectGallery projectId={study.name === "FleetIQ" ? "fleetiq" : "ghost-warehouse"} mode="full" />
         <section aria-labelledby="architecture" className="mt-12 border-t border-[#d9c8b1] pt-8">
           <h2 id="architecture" className="font-serif text-3xl tracking-tight">System architecture</h2>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

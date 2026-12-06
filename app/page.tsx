@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProjectGallery } from "./projects/project-gallery";
+import { hasPairedOverviews } from "./projects/screenshot-manifest";
 
 export const metadata: Metadata = {
   title: "Eric Williams | Data Analytics & Engineering",
@@ -161,7 +163,7 @@ export default function Home() {
                   <p className="mt-3 text-sm leading-relaxed text-[#655459]">{project.methods}</p>
                 </details>
               </div>
-              <Architecture project={project} />
+              {hasPairedOverviews ? <ProjectGallery projectId={project.id} mode="cover" /> : <Architecture project={project} />}
             </article>
           ))}
         </div>

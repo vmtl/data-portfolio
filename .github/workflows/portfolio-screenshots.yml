@@ -1,0 +1,88 @@
+name: Capture portfolio screenshots
+
+on:
+  push:
+    branches: [feature/portfolio-screenshots]
+    paths:
+      - scripts/capture_portfolio.py
+      - .github/workflows/portfolio-screenshots.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-screenshots
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: github.repository == 'vmtl/data-portfolio' && github.ref == 'refs/heads/feature/portfolio-screenshots'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install isolated browser tooling
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Capture real public application interfaces
+        run: python scripts/capture_portfolio.py
+      - name: Upload review evidence even when a view is unavailable
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-screenshot-candidates
+          path: capture-output/
+          if-no-files-found: warn
+          retention-days: 14
+
+  stage-candidates:
+    needs: capture
+    if: github.repository == 'vmtl/data-portfolio' && github.ref == 'refs/heads/feature/portfolio-screenshots'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: portfolio-screenshot-candidates
+          path: capture-output
+      - name: Stage allowlisted images and manifest on review branch only
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json, shutil, re
+          from pathlib import Path
+          src=Path("capture-output")
+          dest=Path("public/project-screenshots")
+          manifest=json.loads((src/"manifest.json").read_text())
+          seen=set()
+          for c in manifest["captures"]:
+              name=c["file"]
+              assert re.fullmatch(r"(fleetiq|ghost-warehouse)-(overview|hotspots|engineering|operations)\.jpg",name)
+              assert name == c["project"]+"-"+c["id"]+".jpg" and name not in seen
+              assert c["width"]==1600 and c["height"]==1000
+              assert c["url"].startswith(("https://fleetintel.streamlit.app/","https://ghost-warehouse.vercel.app/"))
+              data=(src/name).read_bytes()
+              assert 10000 < len(data) < 2000000 and data[:3]==b"\xff\xd8\xff"
+              seen.add(name)
+          assert {"fleetiq-overview.jpg","ghost-warehouse-overview.jpg"} <= seen
+          for name in seen:
+              shutil.copyfile(src/name,dest/name)
+          shutil.copyfile(src/"manifest.json",dest/"manifest.json")
+          shutil.copyfile(src/"capture-report.json",dest/"capture-report.json")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin feature/portfolio-screenshots
+          test "$(git rev-parse origin/feature/portfolio-screenshots)" = "$EXPECTED_SHA"
+          git add public/project-screenshots/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Stage authentic application screenshot candidates for review"
+          git push origin HEAD:refs/heads/feature/portfolio-screenshots
