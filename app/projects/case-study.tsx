@@ -54,7 +54,7 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
           <ul className="mt-5 space-y-3">{study.links.map(l=><li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#8c243a] underline underline-offset-4">{l.label}</a></li>)}</ul>
         </section>
       </div>
-      <footer className="bg-[#801d32] text-[#fff7eb]"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-6 py-8 sm:px-10"><Link href="/#projects" className="text-sm font-semibold text-[#ffe4a6] underline-offset-4 hover:underline">Return to all projects</Link><Link href={study.other.href} className="text-sm font-semibold text-[#ffe4a6] underline-offset-4 hover:underline">Explore {study.other.name}</Link></div></footer>
+      <footer className="bg-[#801d32] text-[#fff7eb]"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-6 py-8 sm:px-10"><Link href="/#projects" className="text-sm font-semibold text-[#ffe4a6] underline-offset-4 hover:underline">Return to all projects</Link><Link href="/privacy" className="text-sm font-semibold text-[#ffe4a6] underline-offset-4 hover:underline">Privacy</Link><Link href={study.other.href} className="text-sm font-semibold text-[#ffe4a6] underline-offset-4 hover:underline">Explore {study.other.name}</Link></div></footer>
     </main>
   );
 }
