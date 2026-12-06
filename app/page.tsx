@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Eric Williams | Data Analytics & Engineering",
@@ -137,10 +138,11 @@ export default function Home() {
                 </ul>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a className={primary} href={project.live} target="_blank" rel="noopener noreferrer">Launch application</a>
+                  <Link className={secondary} href={`/projects/${project.id}`}>Read case study</Link>
                   <a className={secondary} href={project.repo} target="_blank" rel="noopener noreferrer">Source code</a>
                 </div>
                 <details className="group mt-5 border-t border-[#d9c8b1] pt-4">
-                  <summary className="cursor-pointer text-sm font-semibold text-[#8c243a]">Explore technical case study</summary>
+                  <summary className="cursor-pointer text-sm font-semibold text-[#8c243a]">Quick technical overview</summary>
                   <p className="mt-3 text-sm leading-relaxed text-[#655459]">{project.methods}</p>
                 </details>
               </div>
