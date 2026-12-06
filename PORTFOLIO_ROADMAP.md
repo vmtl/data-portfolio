@@ -12,12 +12,12 @@
 
 ## Release 3 — employer accessibility
 - Obtain approved current résumé PDF; add download and visible contact links.
-- Implement branded EW favicon, canonical metadata, Open Graph image, social cards, sitemap and robots.txt on discoverability branch; verify deployment before merging.
+- Branded EW favicon, canonical metadata, Open Graph image, social cards, sitemap and robots.txt released to main; Vercel production build READY.
 - Verify anonymous public access, mobile layout, keyboard navigation and external links.
 
 ## Release 4 — privacy-conscious portfolio analytics
-- Evaluate Vercel Web Analytics or another suitable low-cost option.
-- Define page visits, project/case-study click events and résumé download events; avoid collecting personal or employer identity.
+- Vercel Web Analytics selected for initial free pageview measurement; integration prepared on analytics branch. Dashboard enablement and post-deployment browser validation pending.
+- Pageviews implemented; custom outbound click and résumé download events deferred pending plan support. See docs/PORTFOLIO_ANALYTICS.md.
 - Validate events and privacy disclosures before release.
 
 ## Release 5 — expansion

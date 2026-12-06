@@ -211,7 +211,7 @@ export default function Home() {
             <a href="https://github.com/vmtl" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-[#f4db9e] px-6 py-3 text-sm font-semibold hover:bg-[#6a192b]">GitHub</a>
             <a href="mailto:platmaw@gmail.com" className="rounded-sm border border-[#f4db9e] px-6 py-3 text-sm font-semibold hover:bg-[#6a192b]">Email me</a>
           </div>
-          <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#d4b578]/50 pt-6 text-xs text-[#f4dfd6]"><span>Eric Williams · Data analytics &amp; engineering</span><a href="#top" className="font-semibold text-[#f4db9e]">Back to top</a></div>
+          <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#d4b578]/50 pt-6 text-xs text-[#f4dfd6]"><span>Eric Williams · Data analytics &amp; engineering</span><div className="flex flex-wrap gap-4"><Link href="/privacy" className="font-semibold text-[#f4db9e]">Privacy</Link><a href="#top" className="font-semibold text-[#f4db9e]">Back to top</a></div></div>
         </div>
       </footer>
     </main>
