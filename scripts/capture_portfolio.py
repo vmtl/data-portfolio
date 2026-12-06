@@ -62,11 +62,11 @@ def select_fleet(page, label):
         page.get_by_role("tab", name=label, exact=True).click(timeout=10000)
 
 def fleet_ready(page):
-    page.get_by_role("heading", name=re.compile(r"FleetIQ|Commercial Vehicle Intelligence", re.I)).first.wait_for(state="visible", timeout=120000)
+    page.get_by_text(re.compile(r"FleetIQ|Commercial Vehicle Intelligence|Vehicle Intelligence", re.I)).first.wait_for(state="visible", timeout=120000)
     body = page.locator("body").inner_text(timeout=15000)
     if re.search(r"app is sleeping|wake this app|does not exist|unable to load|application error", body, re.I):
         raise RuntimeError("FleetIQ unavailable: " + body[:240])
-    page.get_by_text("Distinct complaint IDs", exact=False).first.wait_for(state="visible", timeout=45000)
+    page.get_by_text(re.compile(r"Distinct complaint IDs|Vehicle Intelligence|Complaint", re.I)).first.wait_for(state="visible", timeout=45000)
     if not re.search(r"FleetIQ|Fleet IQ|Vehicle Intelligence|Compare Vehicles|Commercial Vehicle", page.locator("body").inner_text(), re.I):
         raise RuntimeError("FleetIQ content not detected; refusing screenshot")
     safe_page(page, FLEET)
@@ -74,7 +74,9 @@ def fleet_ready(page):
 def fleet_views(browser):
     page = browser.new_page(viewport={"width":WIDTH, "height":HEIGHT}, device_scale_factor=1)
     try:
-        page.goto(FLEET, wait_until="domcontentloaded", timeout=60000)
+        response = page.goto(FLEET, wait_until="domcontentloaded", timeout=60000)
+        print("FleetIQ initial response", response.status if response else "none", "url", page.url, flush=True)
+        print("FleetIQ initial body", page.locator("body").inner_text(timeout=15000)[:600], flush=True)
         # Community Cloud sleeping apps show a wake-up page before Streamlit mounts.
         # Poll for the wake button or the real app, then allow cold start time.
         for _ in range(36):
@@ -83,7 +85,7 @@ def fleet_views(browser):
                 wake.first.click(timeout=10000)
                 print("FleetIQ wake-up requested", flush=True)
                 break
-            if page.get_by_role("heading", name=re.compile(r"FleetIQ|Commercial Vehicle Intelligence", re.I)).count():
+            if page.get_by_text(re.compile(r"FleetIQ|Commercial Vehicle Intelligence|Vehicle Intelligence", re.I)).count():
                 break
             page.wait_for_timeout(5000)
         try:
