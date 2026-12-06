@@ -77,8 +77,8 @@ export default function Home() {
       <a href="#projects" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-[#801d32]">Skip to projects</a>
       <header className="relative isolate overflow-hidden bg-[#a1263d] text-[#fff7eb]" style={{ backgroundImage: "radial-gradient(ellipse at 85% 20%, #c94b60 0%, transparent 48%), linear-gradient(125deg, #801d32, #a1263d 65%, #a93247)" }}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-20" style={{ backgroundImage: "linear-gradient(90deg, #f0d9a933 1px, transparent 1px), linear-gradient(#f0d9a933 1px, transparent 1px)", backgroundSize: "64px 64px" }} />
-        <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 border-b border-[#e7c88a]/85 px-6 py-6 sm:px-10">
-          <a href="#top" className="font-serif text-3xl font-semibold tracking-tight text-[#ffe4a6]">Eric Williams<span className="text-white">.</span></a>
+        <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 border-b border-[#e7c88a]/85 px-6 py-4 sm:gap-5 sm:px-10 sm:py-6">
+          <a href="#top" className="font-serif text-2xl font-semibold tracking-tight text-[#ffe4a6]">Eric Williams<span className="text-white">.</span></a>
           <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-[#fff7eb] sm:gap-x-7">
             <a href="#projects" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">Projects</a>
             <a href="#experience" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">Experience</a>
@@ -86,14 +86,14 @@ export default function Home() {
             <a href="#contact" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">Contact</a>
           </div>
         </nav>
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[1.45fr_0.55fr]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-11 sm:gap-12 sm:px-10 sm:py-20 lg:py-24 lg:grid-cols-[1.45fr_0.55fr]">
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#f4db9e]">Data analytics · Data engineering · Business intelligence</p>
-            <h1 className="max-w-4xl font-serif text-5xl leading-[0.98] tracking-[-0.04em] sm:text-7xl lg:text-8xl">From raw data to <span className="text-[#ffe4a6]">operational intelligence.</span></h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#fff7eb] sm:text-xl">I design automated data pipelines, engineer reliable datasets, and build analytical applications that transform complex business problems into actionable insights.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-sm bg-[#e7c88a] px-6 py-3.5 text-sm font-bold text-[#461521] transition hover:bg-[#f4db9e]">Explore my projects <span aria-hidden="true">↘</span></a>
-              <a href="#experience" className="rounded-sm border border-[#f4db9e] px-6 py-3.5 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#6a192b]">Professional experience</a>
+            <p className="mb-4 text-xs font-semibold uppercase leading-relaxed tracking-[0.13em] text-[#f4db9e]">Data analytics · Data engineering · Business intelligence</p>
+            <h1 className="max-w-4xl font-serif text-[clamp(2.125rem,6vw,4.5rem)] leading-[1.12] tracking-[-0.025em] text-balance">From raw data to <span className="text-[#ffe4a6]">operational intelligence.</span></h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#fff7eb] sm:text-lg">I design automated data pipelines, engineer reliable datasets, and build analytical applications that transform complex business problems into actionable insights.</p>
+            <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href="#projects" className="rounded-sm bg-[#e7c88a] px-5 py-3 text-center text-sm font-semibold text-[#461521] transition hover:bg-[#f4db9e]">Explore my projects</a>
+              <a href="#experience" className="rounded-sm border border-[#f4db9e] px-5 py-3 text-center text-sm font-semibold text-[#fff7eb] transition hover:bg-[#6a192b]">Professional experience</a>
             </div>
           </div>
           <div className="relative hidden lg:block">
@@ -106,26 +106,26 @@ export default function Home() {
               {[[24,241],[91,189],[143,157],[202,111],[256,52]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="5" fill="currentColor"/>)}
               <path d="M24 264 H256 M24 35 V264" stroke="currentColor" strokeOpacity=".65"/>
             </svg>
-            <p className="mt-3 text-right text-[10px] uppercase tracking-[0.25em] text-[#f4db9e]">Data → Decisions · decorative illustration</p>
+            <p className="mt-3 text-right text-[10px] uppercase tracking-[0.25em] text-[#f4db9e]">Data to decisions · decorative illustration</p>
           </div>
         </div>
         <div className="border-t border-[#e7c88a]/80 border-b-4 border-b-[#d4b578] bg-[#721b2e]/35">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-6 py-6 sm:grid-cols-3 sm:px-10">
-            {[["Acquire", "Ingestion & ETL"], ["Engineer", "Modeling & quality"], ["Deliver", "Analytics & decisions"]].map(([title, detail]) => <div key={title} className="flex items-baseline gap-3"><span className="font-serif text-3xl font-semibold text-[#ffe4a6]">{title}.</span><span className="text-sm text-[#fff7eb]">{detail}</span></div>)}
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-6 py-4 sm:grid-cols-3 sm:gap-5 sm:px-10 sm:py-5">
+            {[["Acquire", "Ingestion & ETL"], ["Engineer", "Modeling & quality"], ["Deliver", "Analytics & decisions"]].map(([title, detail]) => <div key={title} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-3 sm:grid-cols-1 sm:gap-1 lg:grid-cols-[5.5rem_minmax(0,1fr)]"><span className="text-sm font-semibold text-[#ffe4a6]">{title}</span><span className="text-sm leading-snug text-[#fff7eb]">{detail}</span></div>)}
           </div>
         </div>
       </header>
 
-      <section id="projects" className="mx-auto max-w-7xl scroll-mt-8 px-6 py-20 sm:px-10 sm:py-28">
+      <section id="projects" className="mx-auto max-w-7xl scroll-mt-8 px-6 py-12 sm:px-10 sm:py-20">
         <p className={eyebrow}>Selected work / 01</p>
-        <h2 className="mt-3 font-serif text-4xl leading-tight tracking-tight sm:text-6xl">Data products, built end to end.</h2>
+        <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight sm:text-5xl">Data products, built end to end.</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#655459]">Explore data engineering, analytics and business intelligence across distinct business problems. Each project demonstrates transferable skills in building reliable data and supporting informed decisions.</p>
         <div className="mt-14 space-y-20">
           {projects.map((project, index) => (
             <article id={project.id} key={project.id} className="grid items-center gap-8 border-t border-[#d9c8b1] pt-10 lg:grid-cols-2 lg:gap-16">
               <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                 <p className={eyebrow}>{project.category}</p>
-                <h3 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">{project.name}</h3>
+                <h3 className="mt-3 font-serif text-3xl leading-tight tracking-tight sm:text-4xl">{project.name}</h3>
                 <p className="mt-2 text-lg font-semibold text-[#8c243a]">{project.subtitle}</p>
                 <p className="mt-5 text-base leading-relaxed text-[#655459]">{project.description}</p>
                 <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-[#d9c8b1] py-5">
@@ -136,8 +136,8 @@ export default function Home() {
                   {project.skills.map((skill) => <li key={skill} className="rounded-sm border border-[#e1cfc3] bg-[#f5e7df] px-2.5 py-1 text-xs font-medium text-[#653247]">{skill}</li>)}
                 </ul>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <a className={primary} href={project.live} target="_blank" rel="noopener noreferrer">Launch application ↗</a>
-                  <a className={secondary} href={project.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a>
+                  <a className={primary} href={project.live} target="_blank" rel="noopener noreferrer">Launch application</a>
+                  <a className={secondary} href={project.repo} target="_blank" rel="noopener noreferrer">Source code</a>
                 </div>
                 <details className="group mt-5 border-t border-[#d9c8b1] pt-4">
                   <summary className="cursor-pointer text-sm font-semibold text-[#8c243a]">Explore technical case study</summary>
@@ -152,10 +152,10 @@ export default function Home() {
 
       <section id="experience" className="scroll-mt-8 border-y border-[#c8a36a] bg-[#efe2d0]">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-10 lg:grid-cols-[0.85fr_1.15fr]">
-          <div><p className={eyebrow}>Career / 02</p><h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Built on real operational experience.</h2></div>
+          <div><p className={eyebrow}>Career / 02</p><h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight sm:text-4xl">Built on real operational experience.</h2></div>
           <div className="border-l-2 border-[#a1263d] pl-6">
             <p className={eyebrow}>Amazon</p>
-            <h3 className="mt-2 font-serif text-3xl">Data &amp; Reporting Analyst</h3>
+            <h3 className="mt-2 font-serif text-2xl">Data &amp; Reporting Analyst</h3>
             <p className="mt-4 leading-relaxed text-[#655459]">Developed automated reporting solutions, data pipelines and operational analytics to support fulfillment center performance, inventory accuracy and business decisions.</p>
             <p className="mt-4 text-sm font-medium text-[#8c243a]">SQL · Python · ETL · Excel · Reporting automation · Business intelligence</p>
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-7">
@@ -172,7 +172,7 @@ export default function Home() {
 
       <section id="skills" className="mx-auto max-w-7xl scroll-mt-8 px-6 py-20 sm:px-10">
         <p className={eyebrow}>Capabilities / 03</p>
-        <h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Technical expertise</h2>
+        <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight sm:text-4xl">Technical expertise</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {expertise.map((group, i) => <div key={group.title} className="border-t-2 border-[#a1263d] pt-5"><p className="font-mono text-xs text-[#8c243a]">0{i + 1}</p><h3 className="mt-3 font-serif text-2xl">{group.title}</h3><ul className="mt-4 space-y-2 text-sm text-[#655459]">{group.skills.map((skill) => <li key={skill} className="flex items-center gap-2"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#a1263d]"/>{skill}</li>)}</ul></div>)}
         </div>
@@ -180,21 +180,21 @@ export default function Home() {
 
       <section id="about" className="mx-auto max-w-7xl scroll-mt-8 border-t border-[#d9c8b1] px-6 py-20 sm:px-10">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <div><p className={eyebrow}>Background / 04</p><h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">About me</h2></div>
+          <div><p className={eyebrow}>Background / 04</p><h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight sm:text-4xl">About me</h2></div>
           <div className="space-y-5 text-lg leading-relaxed text-[#655459]"><p>I&apos;m a data analytics professional with experience automating business processes, developing reporting solutions and analyzing performance in large-scale fulfillment environments.</p><p>I&apos;m pursuing a Bachelor of Science in Data Science at the University of Phoenix, with an interest in applying data engineering and analytics to real-world operational challenges.</p><p>My goal is to combine technical expertise with operational experience to help organizations solve complex problems and make better decisions through data.</p></div>
         </div>
       </section>
       <footer id="contact" className="scroll-mt-8 bg-[#801d32] text-[#fff7eb]">
         <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f4db9e]">Contact / 05</p>
-          <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight text-[#ffe4a6] sm:text-6xl">Let&apos;s turn data into something useful.</h2>
+          <h2 className="mt-3 max-w-3xl font-serif text-3xl leading-tight tracking-tight text-[#ffe4a6] sm:text-5xl">Let&apos;s turn data into something useful.</h2>
           <p className="mt-5 max-w-xl leading-relaxed">I&apos;m interested in opportunities across data analytics, business intelligence, data engineering and operational improvement.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="https://www.linkedin.com/in/plat-williams" target="_blank" rel="noopener noreferrer" className="rounded-sm bg-[#e7c88a] px-6 py-3 text-sm font-bold text-[#461521] hover:bg-[#f4db9e]">LinkedIn ↗</a>
-            <a href="https://github.com/vmtl" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-[#f4db9e] px-6 py-3 text-sm font-semibold hover:bg-[#6a192b]">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/plat-williams" target="_blank" rel="noopener noreferrer" className="rounded-sm bg-[#e7c88a] px-6 py-3 text-sm font-bold text-[#461521] hover:bg-[#f4db9e]">LinkedIn</a>
+            <a href="https://github.com/vmtl" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-[#f4db9e] px-6 py-3 text-sm font-semibold hover:bg-[#6a192b]">GitHub</a>
             <a href="mailto:platmaw@gmail.com" className="rounded-sm border border-[#f4db9e] px-6 py-3 text-sm font-semibold hover:bg-[#6a192b]">Email me</a>
           </div>
-          <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#d4b578]/50 pt-6 text-xs text-[#f4dfd6]"><span>Eric Williams · Data analytics &amp; engineering</span><a href="#top" className="font-semibold text-[#f4db9e]">Back to top ↑</a></div>
+          <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#d4b578]/50 pt-6 text-xs text-[#f4dfd6]"><span>Eric Williams · Data analytics &amp; engineering</span><a href="#top" className="font-semibold text-[#f4db9e]">Back to top</a></div>
         </div>
       </footer>
     </main>
