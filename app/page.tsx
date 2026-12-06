@@ -97,6 +97,7 @@ export default function Home() {
           <a href="#top" className="font-serif text-2xl font-semibold tracking-tight text-[#ffe4a6]">Eric Williams<span className="text-white">.</span></a>
           <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-[#fff7eb] sm:gap-x-7">
             <a href="#projects" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">Projects</a>
+            <Link href="/resume" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">Résumé</Link>
             <a href="#experience" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">Experience</a>
             <a href="#about" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">About</a>
             <a href="#contact" className="border-b border-transparent pb-1 text-[#fff7eb] transition-colors hover:border-[#f4db9e] hover:text-[#ffe4a6] focus-visible:border-[#f4db9e]">Contact</a>
