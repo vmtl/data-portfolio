@@ -1,0 +1,67 @@
+name: Publish reviewed Ghost Warehouse screenshots
+on:
+  push:
+    branches: [feature/portfolio-screenshots]
+    paths: [.github/workflows/publish-reviewed-ghost-screenshots.yml]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: reviewed-ghost-screenshots
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'vmtl/data-portfolio' && github.ref == 'refs/heads/feature/portfolio-screenshots'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Download exact reviewed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/vmtl/data-portfolio/actions/artifacts/16026189931/zip > "$RUNNER_TEMP/ghost-screenshots.zip"
+          echo "9d50bedfe27f86961f71b3023edaf341d9d8450f062ae51e03d89fd3436e260a  $RUNNER_TEMP/ghost-screenshots.zip" | sha256sum -c
+      - name: Publish only reviewed images and case study gallery
+        run: |
+          python - <<'PY'
+          import hashlib, os, zipfile, json
+          from pathlib import Path
+          expected = {
+              "ghost-warehouse-engineering.jpg": "27c2b4f745931b749b5c12fd559d8ff9c393874b99eacb3ed5747f748c53346b",
+              "ghost-warehouse-operations.jpg": "db69ff288691f59a04e4ea99c8e58a3862132e5f265e53b93e0868dd2470822f",
+              "ghost-warehouse-overview.jpg": "6f0e27062d7fb77f58103a6241531a064beba8ea7dd2693071ae9ba956c23a60",
+          }
+          dest = Path("public/project-screenshots")
+          dest.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(Path(os.environ["RUNNER_TEMP"]) / "ghost-screenshots.zip") as z:
+              manifest = json.loads(z.read("manifest.json"))
+              selected = [c for c in manifest["captures"] if c["project"] == "ghost-warehouse"]
+              assert {c["file"] for c in selected} == set(expected)
+              for c in selected:
+                  name = c["file"]
+                  data = z.read(name)
+                  assert hashlib.sha256(data).hexdigest() == expected[name]
+                  assert data.startswith(b"\xff\xd8\xff") and c["width"] == 1600 and c["height"] == 1000
+                  assert c["url"].startswith("https://ghost-warehouse.vercel.app/")
+                  (dest / name).write_bytes(data)
+              (dest / "ghost-warehouse-manifest.json").write_text(json.dumps({"captures": selected}, indent=2) + "\n")
+          p = Path("app/projects/case-study.tsx")
+          s = p.read_text()
+          if 'id="application-screenshots"' not in s:
+              marker = '        <section aria-labelledby="evidence" className="mt-10">'
+              assert s.count(marker) == 1
+              s = s.replace('import Link from "next/link";', 'import Link from "next/link";\nimport Image from "next/image";', 1)
+              gallery = "        {study.name === \"Ghost Warehouse\" && (\n          <section aria-labelledby=\"application-screenshots\" className=\"mt-10 border-t border-[#d9c8b1] pt-8\">\n            <h2 id=\"application-screenshots\" className=\"font-serif text-3xl tracking-tight\">Application screenshots</h2>\n            <p className=\"mt-3 max-w-3xl text-sm leading-relaxed text-[#655459]\">Actual public application views captured December 6, 2026. Operational figures are synthetic and archived, not live commercial results.</p>\n            <div className=\"mt-6 grid gap-5 md:grid-cols-2\">\n              {[\n                [\"overview\", \"Warehouse Command Center\", \"Operational KPIs and matched synthetic scenarios.\"],\n                [\"operations\", \"Historical operations dashboard\", \"Archived operating trends and scenario comparison.\"],\n                [\"engineering\", \"Data Engineering Explorer\", \"Relational modeling, lineage and quality evidence.\"],\n              ].map(([id, title, caption]) => (\n                <figure key={id} className=\"min-w-0 overflow-hidden rounded-sm border border-[#c8a36a] bg-[#f4e8db]\">\n                  <a href={`/project-screenshots/ghost-warehouse-${id}.jpg`} target=\"_blank\" rel=\"noopener noreferrer\" aria-label={`Open full-size ${title} screenshot`}>\n                    <Image src={`/project-screenshots/ghost-warehouse-${id}.jpg`} alt={title + \" — \" + caption} width={1600} height={1000} sizes=\"(min-width: 768px) 50vw, 100vw\" unoptimized className=\"h-auto w-full\" />\n                  </a>\n                  <figcaption className=\"p-4\"><h3 className=\"font-semibold\">{title}</h3><p className=\"mt-1 text-sm leading-relaxed text-[#655459]\">{caption} Select image to view full size.</p></figcaption>\n                </figure>\n              ))}\n            </div>\n          </section>\n        )}\n"
+              p.write_text(s.replace(marker, gallery + marker, 1))
+          PY
+          git add app/projects/case-study.tsx public/project-screenshots/ghost-warehouse-*.jpg public/project-screenshots/ghost-warehouse-manifest.json
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish visually reviewed Ghost Warehouse application screenshots"
+          git push origin HEAD:refs/heads/main
