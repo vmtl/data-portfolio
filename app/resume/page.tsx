@@ -17,7 +17,7 @@ export default function ResumePage() {
           <p className="mt-2 text-sm text-[#655459]">Huntsville, AL · Data Analytics &amp; Engineering</p>
           <p className="mt-2 text-sm"><a href="https://www.linkedin.com/in/plat-williams" className="underline">LinkedIn</a> · <a href="https://github.com/vmtl" className="underline">GitHub</a></p>
         </header>
-        <p className="mt-6 text-sm leading-relaxed text-[#655459]">A readable online résumé is available here. A downloadable PDF will be added after its repository publication is verified.</p>
+        <div className="mt-6 flex flex-wrap items-center gap-4"><a href="/Eric_Williams_Resume.pdf.pdf" download="Eric_Williams_Resume.pdf" className="inline-flex min-h-11 items-center justify-center rounded-sm bg-[#a1263d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#801d32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1263d]">Download résumé (PDF)</a><span className="text-sm text-[#655459]">One-page résumé</span></div>
         <section className="mt-8">
           <h2 className="font-serif text-2xl">Professional profile</h2>
           <p className="mt-3 leading-relaxed">Data and reporting analyst experienced in SQL, Python, ETL automation, inventory intelligence, and operational analytics. Built 13+ automated pipelines and reporting tools, led a 70+ job data warehouse migration without reporting downtime, and identified approximately $205K annually in correctable inventory losses.</p>
