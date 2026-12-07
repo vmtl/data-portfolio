@@ -1,0 +1,67 @@
+name: Audit production portfolio readiness
+on:
+  push:
+    branches: [feature/portfolio-screenshots]
+    paths: [.github/workflows/portfolio-readiness-audit.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.repository == 'vmtl/data-portfolio' && github.ref == 'refs/heads/feature/portfolio-screenshots'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Install isolated browser tooling
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Audit real production pages and responsive layout
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          base = "https://data-portfolio-blush.vercel.app"
+          paths = ["/", "/resume", "/projects/fleetiq", "/projects/ghost-warehouse", "/privacy"]
+          failures, checks = [], []
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(headless=True)
+              for width in [320, 390, 768, 1440]:
+                  context = browser.new_context(viewport={"width": width, "height": 900}, extra_http_headers={"DNT":"1","Sec-GPC":"1"})
+                  context.add_init_script("Object.defineProperty(navigator, 'globalPrivacyControl', {get: () => true});")
+                  page = context.new_page()
+                  errors = []
+                  page.on("pageerror", lambda err: errors.append(str(err)))
+                  for path in paths:
+                      errors.clear()
+                      try:
+                          res = page.goto(base + path, wait_until="networkidle", timeout=25000)
+                          assert res and res.ok, f"HTTP status {res.status if res else None}"
+                          page.evaluate("document.fonts.ready")
+                          assert page.locator("h1").count() == 1
+                          assert page.locator("main").count() == 1
+                          dims = page.evaluate("({viewport:document.documentElement.clientWidth, scroll:Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)})")
+                          assert dims["scroll"] <= dims["viewport"] + 1, f"Horizontal overflow: {dims}"
+                          if path == "/resume":
+                              a = page.get_by_role("link", name="Download résumé (PDF)")
+                              assert a.count() == 1 and a.is_visible()
+                              assert a.get_attribute("download") == "Eric_Williams_Resume.pdf"
+                              assert page.request.get(base + a.get_attribute("href")).body().startswith(b"%PDF-")
+                          if path == "/projects/ghost-warehouse":
+                              imgs = page.locator("#application-screenshots").locator("xpath=..").locator("img")
+                              assert imgs.count() == 3
+                              for i in range(imgs.count()):
+                                  img = imgs.nth(i)
+                                  img.scroll_into_view_if_needed()
+                                  page.wait_for_function("(src) => [...document.images].some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=img.get_attribute("src"))
+                                  assert img.get_attribute("alt")
+                          assert not errors, str(errors)
+                          checks.append({"width":width,"path":path,"result":"pass"})
+                          print("PASS", width, path, flush=True)
+                      except Exception as exc:
+                          failures.append({"width":width,"path":path,"error":str(exc)[:400]})
+                          print("FAIL", width, path, str(exc)[:400], flush=True)
+                  context.close()
+              browser.close()
+          print("AUDIT SUMMARY", json.dumps({"checks":len(checks),"failures":failures}), flush=True)
+          if failures: raise SystemExit(1)
+          PY
