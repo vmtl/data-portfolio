@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export type CaseStudyData = {
   name: string; subtitle: string; intro: string; status: string;
@@ -30,6 +31,26 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
       </header>
       <div className="mx-auto max-w-6xl px-6 py-12 sm:px-10 sm:py-16">
         <p className="border-l-2 border-[#a1263d] bg-[#efe2d0] p-4 text-sm leading-relaxed">{study.status}</p>
+        {study.name === "Ghost Warehouse" && (
+          <section aria-labelledby="application-screenshots" className="mt-10 border-t border-[#d9c8b1] pt-8">
+            <h2 id="application-screenshots" className="font-serif text-3xl tracking-tight">Application screenshots</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#655459]">Actual public application views captured December 6, 2026. Operational figures are synthetic and archived, not live commercial results.</p>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {[
+                ["overview", "Warehouse Command Center", "Operational KPIs and matched synthetic scenarios."],
+                ["operations", "Historical operations dashboard", "Archived operating trends and scenario comparison."],
+                ["engineering", "Data Engineering Explorer", "Relational modeling, lineage and quality evidence."],
+              ].map(([id, title, caption]) => (
+                <figure key={id} className="min-w-0 overflow-hidden rounded-sm border border-[#c8a36a] bg-[#f4e8db]">
+                  <a href={`/project-screenshots/ghost-warehouse-${id}.jpg`} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ${title} screenshot`}>
+                    <Image src={`/project-screenshots/ghost-warehouse-${id}.jpg`} alt={title + " — " + caption} width={1600} height={1000} sizes="(min-width: 768px) 50vw, 100vw" unoptimized className="h-auto w-full" />
+                  </a>
+                  <figcaption className="p-4"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-[#655459]">{caption} Select image to view full size.</p></figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
         <section aria-labelledby="evidence" className="mt-10">
           <h2 id="evidence" className="font-serif text-3xl tracking-tight">Evidence at a glance</h2>
           <dl className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
