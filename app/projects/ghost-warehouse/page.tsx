@@ -89,7 +89,7 @@ const study: CaseStudyData = {
     {
       "title": "Excel management reporting",
       "paragraphs": [
-        "The offline Executive Operations Intelligence workbook extends Ghost Warehouse reporting into Microsoft Excel. Its December 8, 2026 review candidate includes 13 worksheets, five charts, 383 embedded source records, four policy alternatives, editable performance targets and financial sensitivity analysis.",
+        "The offline Executive Operations Intelligence workbook extends Ghost Warehouse reporting into Microsoft Excel. Its December 8, 2026 review candidate includes 14 worksheets, five charts, 383 embedded source records, four policy alternatives, editable performance targets, daily exception diagnostics and financial sensitivity analysis.",
         "The workbook uses versioned synthetic observations from December 2025 through January 2026. It does not require Neon or an external data connection. Publication and native Excel acceptance are separate release gates; visit the Excel reporting page for availability."
       ]
     },
