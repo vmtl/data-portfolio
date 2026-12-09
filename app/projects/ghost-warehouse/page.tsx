@@ -87,6 +87,13 @@ const study: CaseStudyData = {
       ]
     },
     {
+      "title": "Excel management reporting",
+      "paragraphs": [
+        "The offline Executive Operations Intelligence workbook extends Ghost Warehouse reporting into Microsoft Excel. Its December 9, 2026 v2.0 workbook includes 24 worksheets, 12 charts, 383 embedded source records, four policy alternatives, editable performance targets, daily exception diagnostics, financial sensitivity analysis, backlog recovery planning, statistical analysis, period filtering and native PivotTable and slicer exploration.",
+        "The workbook uses versioned synthetic observations from December 2025 through January 2026. It does not require Neon or an external data connection. The owner tested native Excel interaction and repaired the Scenario slicer; the saved package includes 23 protected sheets, 17 navigation links and 24 print areas. Visit the Excel reporting page for download availability."
+      ]
+    },
+    {
       "title": "Limitations",
       "paragraphs": [
         "The warehouse, its employees and financial outcomes are fictional. Model assumptions are illustrative, not real warehouse observations. Dimensional and incremental ETL research lives on pinned development checkpoints; archived pages do not imply that live production ETL is running. No generalized end-to-end speedup or realized savings is claimed."
@@ -106,6 +113,10 @@ const study: CaseStudyData = {
     "Business intelligence"
   ],
   "links": [
+    {
+      "label": "Excel management reporting and workbook availability",
+      "href": "https://ghost-warehouse.vercel.app/excel-reporting"
+    },
     {
       "label": "Employer review and repository documentation",
       "href": "https://github.com/vmtl/ghost-warehouse"
