@@ -51,7 +51,7 @@ const projects = [
 const expertise = [
   { title: "Data analysis", skills: ["SQL", "Python", "pandas", "NumPy", "Excel"] },
   { title: "Data engineering", skills: ["ETL pipelines", "PostgreSQL", "Data validation", "GitHub Actions", "VBA", "PowerShell"] },
-  { title: "Business intelligence", skills: ["Amazon Quick", "Data visualization", "KPI reporting", "Operational analytics", "Streamlit"] },
+  { title: "Business intelligence", skills: ["Amazon Quick", "Data visualization", "KPI reporting", "Operational analytics", "Streamlit", "Power BI", "DAX"] },
 ];
 
 const primary = "inline-flex items-center justify-center rounded-sm bg-[#a1263d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#801d32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1263d]";
@@ -156,6 +156,7 @@ export default function Home() {
                   <a className={primary} href={project.live} target="_blank" rel="noopener noreferrer">Launch application</a>
                   <Link className={secondary} href={`/projects/${project.id}`}>Read case study</Link>
                   <a className={secondary} href={project.repo} target="_blank" rel="noopener noreferrer">Source code</a>
+                  {project.id === "ghost-warehouse" && <Link className={secondary} href="/projects/ghost-warehouse#power-bi">Power BI report</Link>}
                 </div>
                 <details className="group mt-5 border-t border-[#d9c8b1] pt-4">
                   <summary className="cursor-pointer text-sm font-semibold text-[#8c243a]">Quick technical overview</summary>

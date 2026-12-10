@@ -103,9 +103,10 @@ const study: CaseStudyData = {
     "Data quality",
     "Controlled experiments",
     "Next.js",
-    "Business intelligence"
+    "Business intelligence", "Power BI", "DAX", "Power Query M"
   ],
   "links": [
+    {"label":"Power BI v2.1.3 documentation and semantic model","href":"https://github.com/vmtl/ghost-warehouse-bi/blob/08bc9ac1b25ac857b93ff0dd54f9507ecb4ca9d6/releases/v2.1.3/README.md"},
     {
       "label": "Employer review and repository documentation",
       "href": "https://github.com/vmtl/ghost-warehouse"

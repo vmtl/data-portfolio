@@ -51,6 +51,23 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
             </div>
           </section>
         )}
+        {study.name === "Ghost Warehouse" && (
+          <section id="power-bi" className="mt-10 border-t border-[#d9c8b1] pt-8" aria-labelledby="power-bi-title">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#8c243a]">Business intelligence / Power BI</p>
+            <h2 id="power-bi-title" className="mt-3 font-serif text-3xl tracking-tight">Enterprise Intelligence · v2.1.3</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-[#655459]">A seven-page Power BI report built from pinned synthetic warehouse experiments. Python ETL produces five versioned extracts; typed Power Query imports feed a star schema with six relationships and 31 explicit DAX measures. The report uses an embedded snapshot and refreshes offline.</p>
+            <dl className="mt-6 grid gap-4 sm:grid-cols-3">{[["383","Source rows"],["31","DAX measures"],["7","Report pages"]].map(([value,label])=><div key={label} className="border-t-2 border-[#c8a36a] pt-3"><dt className="text-sm">{label}</dt><dd className="font-serif text-3xl text-[#8c243a]">{value}</dd></div>)}</dl>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <article className="border border-[#c8a36a] bg-[#f4e8db] p-5"><h3 className="font-semibold">Receiving optimization</h3><p className="mt-2 text-sm leading-relaxed">698 additional shipped orders (+14.01%) and $358,543.64 more modeled operating income at identical purchase commitments.</p></article>
+              <article className="border border-[#c8a36a] bg-[#f4e8db] p-5"><h3 className="font-semibold">Predictive replenishment</h3><p className="mt-2 text-sm leading-relaxed">214 fewer shipped orders (−9.03%) and $4.70M higher purchase commitments than static replenishment. Further parameter testing is warranted.</p></article>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-[#655459]">Separate matched synthetic experiments; outcomes are modeled, not realized savings. Do not combine counterfactual policies.</p>
+            <h3 className="mt-6 font-semibold">Report and reviewer downloads</h3>
+            <p className="mt-2 text-sm text-[#655459]">Review the PDF without Power BI, or open the PBIX in compatible Power BI Desktop on Windows. The editable offline package includes the PBIP project.</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">{[{"label":"Download interactive Power BI report (.pbix)","href":"https://github.com/vmtl/ghost-warehouse-bi/raw/08bc9ac1b25ac857b93ff0dd54f9507ecb4ca9d6/Ghost_Warehouse_Enterprise_Intelligence_v2.1.3.pbix"},{"label":"Download editable offline project (.zip)","href":"https://github.com/vmtl/ghost-warehouse-bi/raw/08bc9ac1b25ac857b93ff0dd54f9507ecb4ca9d6/GhostWarehouse_Enterprise_Intelligence_v2.1.3_Offline.zip"},{"label":"Read seven-page report (.pdf)","href":"https://github.com/vmtl/ghost-warehouse-bi/raw/08bc9ac1b25ac857b93ff0dd54f9507ecb4ca9d6/Ghost_Warehouse_Enterprise_Intelligence_v2.1.3.pdf"},{"label":"Download seven dashboard images (.zip)","href":"https://github.com/vmtl/ghost-warehouse-bi/raw/08bc9ac1b25ac857b93ff0dd54f9507ecb4ca9d6/GhostWarehouse_PowerBI_Gallery_v2.1.3.zip"}].map(a=><li key={a.href}><a className="block rounded-sm border border-[#c8a36a] p-4 text-sm font-semibold text-[#8c243a] hover:bg-[#f4e8db]" href={a.href}>{a.label}</a></li>)}</ul>
+            <p className="mt-4 text-xs leading-relaxed text-[#655459]">Static exports may clip scrollable table rows. Standalone PBIX reopening and drill-through propagation were not independently evidenced. <a href="https://github.com/vmtl/ghost-warehouse-bi/blob/08bc9ac1b25ac857b93ff0dd54f9507ecb4ca9d6/releases/v2.1.3/README.md" className="underline">Release methodology and validation</a>.</p>
+          </section>
+        )}
         <section aria-labelledby="evidence" className="mt-10">
           <h2 id="evidence" className="font-serif text-3xl tracking-tight">Evidence at a glance</h2>
           <dl className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
