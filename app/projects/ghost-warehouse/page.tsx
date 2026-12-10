@@ -90,7 +90,7 @@ const study: CaseStudyData = {
       "title": "Excel management reporting",
       "paragraphs": [
         "The offline Executive Operations Intelligence workbook extends Ghost Warehouse reporting into Microsoft Excel. Its December 9, 2026 v2.0 workbook includes 24 worksheets, 12 charts, 383 embedded source records, four policy alternatives, editable performance targets, daily exception diagnostics, financial sensitivity analysis, backlog recovery planning, statistical analysis, period filtering and native PivotTable and slicer exploration.",
-        "The workbook uses versioned synthetic observations from December 2025 through January 2026. It does not require Neon or an external data connection. The owner tested native Excel interaction and repaired the Scenario slicer; the saved package includes 23 protected sheets, 17 navigation links and 24 print areas. Visit the Excel reporting page for download availability."
+        "The workbook uses versioned synthetic observations from December 2025 through January 2026. It does not require Neon or an external data connection. The owner tested native Excel interaction and repaired the Scenario slicer; the saved package includes 23 protected sheets, 17 navigation links and 24 print areas. Download the pinned workbook to review in Microsoft Excel."
       ]
     },
     {
@@ -113,7 +113,7 @@ const study: CaseStudyData = {
     "Business intelligence", "Power BI", "DAX", "Power Query M", "Excel", "PivotTables"
   ],
   "links": [
-    {"label":"Excel management reporting and workbook availability","href":"https://ghost-warehouse.vercel.app/excel-reporting"},
+    {"label":"Download Excel Executive Operations workbook (.xlsx)","href":"https://github.com/vmtl/ghost-warehouse/raw/f807332f79749a7bc0d14dd6977d5534cf1290d2/artifacts/excel/Ghost_Warehouse_Executive_Operations_v2.0_Final.xlsx"},
     {"label":"Power BI v2.1.3 documentation and semantic model","href":"https://github.com/vmtl/ghost-warehouse-bi/blob/08bc9ac1b25ac857b93ff0dd54f9507ecb4ca9d6/releases/v2.1.3/README.md"},
     {
       "label": "Employer review and repository documentation",
