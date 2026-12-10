@@ -51,6 +51,7 @@ export default function CaseStudy({ study }: {study: CaseStudyData}) {
             </div>
           </section>
         )}
+        {study.name === "Ghost Warehouse" && (<section className="mt-10 border-t border-[#d9c8b1] pt-8" aria-labelledby="review-formats"><h2 id="review-formats" className="font-serif text-3xl tracking-tight">One project, three analytical experiences</h2><div className="mt-5 grid gap-4 md:grid-cols-3">{[["Web application","Explore operational analytics and data engineering evidence.","https://ghost-warehouse.vercel.app"],["Excel workbook","Review offline management reporting, PivotTables and financial sensitivity.","https://ghost-warehouse.vercel.app/excel-reporting"],["Power BI","Explore the seven-page report and downloadable reviewer packages.","#power-bi"]].map(([title,detail,href])=><article key={title} className="border border-[#c8a36a] bg-[#f4e8db] p-5"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed">{detail}</p><a href={href} className="mt-3 inline-block text-sm font-semibold text-[#8c243a] underline">Explore {title}</a></article>)}</div></section>)}
         {study.name === "Ghost Warehouse" && (
           <section id="power-bi" className="mt-10 border-t border-[#d9c8b1] pt-8" aria-labelledby="power-bi-title">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#8c243a]">Business intelligence / Power BI</p>
